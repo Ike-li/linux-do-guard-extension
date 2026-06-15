@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>护航助手配置</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 360px;
+      background: #111;
+      color: #e5e5e5;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
+      font-size: 13px;
+    }
+
+    .header {
+      padding: 14px 18px 12px;
+      background: linear-gradient(135deg, #0f2b52 0%, #1a1a2e 100%);
+      border-bottom: 1px solid #1e3a5f;
+    }
+    .header h1 { font-size: 15px; color: #60a5fa; font-weight: 600; letter-spacing: 0.3px; }
+    .header p { font-size: 11px; color: #64748b; margin-top: 3px; }
+
+    .body { padding: 14px 18px; }
+
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .field select,
+    .field input {
+      width: 100%;
+      padding: 7px 10px;
+      background: #1e1e1e;
+      color: #e5e5e5;
+      border: 1px solid #2d2d2d;
+      border-radius: 6px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .field select:focus,
+    .field input:focus { border-color: #3b82f6; }
+    .field input::placeholder { color: #475569; }
+
+    .divider { height: 1px; background: #1e1e1e; margin: 4px 0 14px; }
+
+    .footer {
+      padding: 11px 18px 14px;
+      display: flex;
+      gap: 8px;
+    }
+    .btn {
+      flex: 1;
+      padding: 8px 0;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(1.1); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-test { background: #065f46; color: #6ee7b7; border: 1px solid #047857; }
+    .btn-save { background: #1d4ed8; color: #fff; }
+
+    #status {
+      margin: 0 18px 10px;
+      padding: 9px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-all;
+      display: none;
+    }
+    #status.success { background: #052e16; color: #4ade80; border: 1px solid #14532d; }
+    #status.error   { background: #1c0a0a; color: #f87171; border: 1px solid #7f1d1d; }
+    #status.info    { background: #0c1a2e; color: #93c5fd; border: 1px solid #1e3a5f; }
+
+    .version {
+      text-align: center;
+      padding: 0 0 10px;
+      font-size: 10px;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>⚙️ 护航助手参数配置</h1>
+    <p>LINUX DO 佬友发布护航助手 v2.0</p>
+  </div>
+
+  <div class="body">
+    <div class="field">
+      <label>协议方案</label>
+      <select id="provider">
+        <option value="openai">OpenAI 协议（GPT / DeepSeek 等）</option>
+        <option value="anthropic">Anthropic 协议（Claude 官方）</option>
+        <option value="anthropic-3rd">第三方 Anthropic 协议（中转代理）</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>API Key</label>
+      <input id="api-key" type="password" placeholder="请填写你的秘钥">
+    </div>
+    <div class="field">
+      <label>Base URL</label>
+      <input id="base-url" type="text" placeholder="https://api.openai.com/v1/chat/completions">
+    </div>
+    <div class="field">
+      <label>Model Name</label>
+      <input id="model" type="text" placeholder="gpt-4o">
+    </div>
+  </div>
+
+  <div id="status"></div>
+
+  <div class="divider"></div>
+  <div class="footer">
+    <button class="btn btn-test" id="btn-test">🧪 测试连接</button>
+    <button class="btn btn-save" id="btn-save">💾 保存配置</button>
+  </div>
+
+  <div class="version">by Ike-li &amp; ziyuxingyuan · MIT License</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

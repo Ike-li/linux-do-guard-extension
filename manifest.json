@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "LINUX DO 佬友发布护航助手",
+  "version": "2.0.0",
+  "description": "在 LINUX DO 发帖或回复前进行 AI 合规排查与风险预警，支持社区准则动态实时同步、多协议中转",
+  "permissions": ["storage"],
+  "host_permissions": ["https://linux.do/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://linux.do/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "🤖 护航助手配置"
+  }
+}
